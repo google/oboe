@@ -17,6 +17,7 @@
 #ifndef OBOETESTER_INFINITE_RECORDING_H
 #define OBOETESTER_INFINITE_RECORDING_H
 
+#include <atomic>
 #include <memory>
 #include <unistd.h>
 
