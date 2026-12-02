@@ -30,7 +30,7 @@ jobs:
         packages: 'platform-tools'
     
     - name: build samples and apps
-      uses: github/codeql-action/init@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
       with:
         languages: cpp
     - run: |
