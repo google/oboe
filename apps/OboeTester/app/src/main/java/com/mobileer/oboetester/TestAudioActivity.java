@@ -335,6 +335,9 @@ abstract class TestAudioActivity extends AppCompatActivity implements AudioManag
         screenStateFilter.addAction(Intent.ACTION_SCREEN_ON);
         screenStateFilter.addAction(Intent.ACTION_SCREEN_OFF);
         registerReceiver(mScreenStateReceiver, screenStateFilter);
+
+        LocalBroadcastManager.getInstance(this).registerReceiver(mStopTestReceiver,
+                new IntentFilter(TestTimeoutReceiver.ACTION_STOP_TEST));
     }
 
     @Override
@@ -385,8 +388,6 @@ abstract class TestAudioActivity extends AppCompatActivity implements AudioManag
     @Override
     public void onResume() {
         super.onResume();
-        LocalBroadcastManager.getInstance(this).registerReceiver(mStopTestReceiver,
-                new IntentFilter(TestTimeoutReceiver.ACTION_STOP_TEST));
         if (mBundleFromIntent != null) {
             processBundleFromIntent();
         }
@@ -447,7 +448,6 @@ abstract class TestAudioActivity extends AppCompatActivity implements AudioManag
     @Override
     protected void onPause() {
         super.onPause();
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(mStopTestReceiver);
     }
 
     @Override
@@ -477,6 +477,7 @@ abstract class TestAudioActivity extends AppCompatActivity implements AudioManag
         synchronized (mAudioStateLock) {
             mAudioState = AUDIO_STATE_CLOSED;
         }
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(mStopTestReceiver);
         unregisterReceiver(mScreenStateReceiver);
         super.onDestroy();
     }
