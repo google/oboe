@@ -101,7 +101,7 @@ public:
 	 *
 	 * @return number of frames actually in the buffer
 	 */
-    uint32_t getFullFramesAvailable() {
+    uint32_t getFullFramesAvailable() const {
         return mFifo->getFullFramesAvailable();
     }
 
